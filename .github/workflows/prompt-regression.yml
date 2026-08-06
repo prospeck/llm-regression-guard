@@ -36,7 +36,7 @@ jobs:
           name: model-regression-report
           path: reports/
       - name: Post PR summary
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
