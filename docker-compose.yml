@@ -1,0 +1,24 @@
+name: llm-regression-guard
+
+services:
+  dashboard:
+    build: .
+    environment:
+      MRG_DATABASE_PATH: /app/runtime/model-regression.db
+      MRG_REPORT_DIR: /app/reports
+      MRG_PROVIDER: rules
+      MRG_OLLAMA_BASE_URL: http://ollama:11434
+    volumes:
+      - ./runtime:/app/runtime
+      - ./reports:/app/reports
+    ports:
+      - "8502:8501"
+
+  ollama:
+    image: ollama/ollama:0.32.0
+    profiles: ["local-llm"]
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:
