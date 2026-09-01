@@ -23,7 +23,7 @@ dependencies = [
 openai = ["openai>=2,<3"]
 dashboard = ["streamlit>=1.46,<2"]
 dev = [
-  "mypy>=1.16,<2",
+  "mypy>=1.16,<3",
   "pytest>=8.4,<9",
   "pytest-asyncio>=1,<2",
   "pytest-cov>=6,<8",
